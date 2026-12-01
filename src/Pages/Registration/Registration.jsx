@@ -7,6 +7,10 @@ import { UserContext } from "../../Context/UserContext";
 const Registration = () => {
 
   const {createUser} = use(UserContext)
+    const [password, showPassword] = useState(false);
+    const [success,setSuccess] = useState('')
+    
+    
 
   // user Create with email and password 
   const userCreateHandle = (e) => {
@@ -15,15 +19,24 @@ const Registration = () => {
     const password = e.target.password.value
     createUser(email,password)
     .then((result) => {
-      console.log(result.user)
+      setSuccess('Regestration Successfully')
+          e.target.reset()
+          console.log(result)
     })
     .catch( (error) => {
       console.log(error)
+      
     })
   }
 
+  const googleRegistrationHandle = (e) => {
+    e.preventDefault()
+   const email = e.target.email.value
+   console.log(email)
+  }
 
-  const [password, showPassword] = useState(false);
+
+
 
   return (
     <div className="card bg-base-100 w-full mx-auto max-w-sm shrink-0 shadow-2xl">
@@ -79,10 +92,15 @@ const Registration = () => {
               Login
             </Link>
           </p>
+          <div onClick={googleRegistrationHandle} className="text-center mt-5 border p-2 cursor-pointer bg-green-300 border-green-300 rounded shadow-2xl">
+            <p className="font-semibold">Registration with Google</p>
+          </div>
+          
           <div>
-            <p className="text-green-400 text-center mt-5"></p>
+            <p className="text-green-400 text-center mt-5">{success}</p>
             <p className="text-red-400 text-center mt-5"></p>
           </div>
+          
         </form>
       </div>
     </div>
