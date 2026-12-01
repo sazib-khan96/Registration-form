@@ -1,6 +1,6 @@
 import React, { use } from 'react';
 import { NavLink } from 'react-router';
-import { UserContext } from '../../Context/UserContext';
+
 
 
 const Navbar = () => {
@@ -11,6 +11,7 @@ const Navbar = () => {
             <li><NavLink to='/'>Home</NavLink></li>
             <li><NavLink to='/regester'>Registration</NavLink></li>
             <li><NavLink to='/Login'>Login</NavLink></li>
+            <li><NavLink to='/products'>Products</NavLink></li>
         </ul>
         <div>
           
