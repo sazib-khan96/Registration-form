@@ -4,7 +4,7 @@ import { Outlet } from 'react-router';
 
 const Root = () => {
     return (
-        <div className='w-6xl mx-auto mt-3'>
+        <div className='bg-[#F2F3F5] mx-auto'>
             <Navbar></Navbar>
             <main>
                 <Outlet></Outlet>

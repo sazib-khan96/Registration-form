@@ -32,7 +32,7 @@ const Router = createBrowserRouter([
                 Component: Products
             },
             {
-                path: 'productDetails/:id',
+                path: 'products/:id',
                 loader : ({params}) => fetch(`https://dummyjson.com/products/${params.id}`),
                 Component:SingalProduct
             }
