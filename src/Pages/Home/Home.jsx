@@ -1,8 +1,11 @@
 import React, { use } from "react";
+import heroImg from '../../assets/hero img.png'
 
 const Home = () => {
   return (
-    <h1>Home page</h1>
+    <div>
+      <img src={heroImg} alt="" />
+    </div>
   );
 };
 

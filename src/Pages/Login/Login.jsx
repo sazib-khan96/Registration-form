@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { TrendingUp } from "lucide-react";
 import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import { auth } from './../../Firebase/Firebase.init';
+import { Link } from "react-router";
 
 const googleProvider = new GoogleAuthProvider()
 
@@ -96,12 +97,15 @@ const Login = () => {
            
           </form>
           <div className="mt-5 flex gap-5">
+            
 
             {
               users ?  <button onClick={googleSignOut} className="border px-5 p-2 border-amber-400 rounded">Sign Out</button> 
               :  <button onClick={googleRegesterHandle} className="border px-5 p-2 border-amber-400 rounded">Sign In With Google</button>
             }
-           
+           {
+              users? <Link to="/"></Link> : ""
+            }
             
              
             

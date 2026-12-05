@@ -23,7 +23,7 @@ const Router = createBrowserRouter([
                 Component:Login
             },
             {
-                path: '/',
+                index : true,
                 Component: Home
             },
             {
